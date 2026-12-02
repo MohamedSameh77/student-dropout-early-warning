@@ -2,7 +2,21 @@
 
 Machine Learning Project 2 builds a tool to help student advisors decide whom to meet. Advisors can meet only one in five students, so the notebook ranks students by dropout risk and checks how many eventual dropouts are in that shortlist.
 
-There are three prediction times, called **clocks**. Clock 0 is enrollment, clock 1 is after semester 1, and clock 2 is after semester 2. Each model uses only information available at its clock. The final submission will use clock 1.
+There are three prediction times, called **clocks**. Clock 0 is enrollment, clock 1 is after semester 1, and clock 2 is after semester 2. Each model uses only information available at its clock. The submitted model uses clock 1. The selected neural network caught **132 of 237 eventual dropouts** in the 160-student validation shortlist.
+
+## What to submit
+
+The assignment asks for **one submission per team by December 3, 2026** through the [course submission form](https://forms.gle/QRoX2r4m2Z7HNHAC8). See the assignment PDF, sections 1.11 and 1.12 on page 8.
+
+| Required item | Which file to use |
+| --- | --- |
+| Jupyter notebook with all five phases that runs from top to bottom | [student_dropout.ipynb](student_dropout.ipynb). Each phase has numbered explanations, an Expectation, and an Outcome. Review the draft expectations and team reflections before handing it in. |
+| PDF report of at most six pages | **Still to prepare.** Explain the choices made in each phase, why they were made, and what the team's actual numbers showed. This README can guide the report. |
+| Filled prediction CSV | [submission/sample_submission.csv](submission/sample_submission.csv). This is the generated file with **442** rows in the original test order. Its columns are `student_id`, `dropout` (0 or 1), and `risk` (higher means greater predicted risk). |
+
+The original course template is `datasets/sample_submission.csv`. The notebook reads that file to get the format and order, then writes our predictions to [submission/sample_submission.csv](submission/sample_submission.csv). The run produced **134 dropout predictions** out of 442 test rows.
+
+The GitHub repo and phase artifacts support the project. The course hand-in is the notebook, the PDF report, and the filled CSV. All team members should be ready to explain and rerun the work in the Week 12 evaluation.
 
 ## Files and how to run
 
@@ -10,17 +24,25 @@ There are three prediction times, called **clocks**. Clock 0 is enrollment, cloc
 | --- | --- |
 | [student_dropout.ipynb](student_dropout.ipynb) | Main notebook with code, explanations, and results |
 | `datasets/train.csv` | Official labeled data used for the training and validation split |
-| `datasets/test.csv` and `datasets/sample_submission.csv` | Official test data and submission template, used at the end of the project |
+| `datasets/test.csv` | Official test inputs, used only to write final predictions |
+| `datasets/sample_submission.csv` | Original course template with the required columns and student order |
+| [submission/sample_submission.csv](submission/sample_submission.csv) | Generated clock-1 predictions to upload |
 | `datasets/team_ids.txt` | Local file with one registered student ID per line, used to make the split repeatable |
-| [artifacts/phase_one.json](artifacts/phase_one.json) | Phase 1 settings, fitted data preparation, weights, and results for later phases |
+| [Phase 1](artifacts/phase_one.json) | Clock fields, fitted data preparation, and Fisher weights and scores |
+| [Phase 2](artifacts/phase_two.json) | SVM settings tested, selected model settings, and validation results |
+| [Phase 3](artifacts/phase_three.json) | Advisor rules, forest scores, and evidence for each field |
+| [Phase 4](artifacts/phase_four.json) and [round weights](artifacts/phase_four_weights.npz) | AdaBoost results and the sample weights at every round |
+| [Phase 5](artifacts/phase_five.json) | Final comparison, training histories, waiting results, and group recall |
 | [requirements.txt](requirements.txt) | Python packages for the notebook |
 
-Open the notebook in VS Code, select `.venv/Scripts/python.exe` as the kernel, and run the cells in order. If you are setting up from a fresh clone, put the official CSVs and the team IDs file in `datasets/`, then run these commands from the project folder in PowerShell.
+Open the notebook in VS Code, select `.venv/Scripts/python.exe` as the kernel, and run all cells from the top. Later phases use the earlier phases' saved numbers and fitted data preparation. If you are setting up from a fresh clone, put the official CSVs and the team IDs file in `datasets/`, then run these commands from the project folder in PowerShell.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+Use the official CSVs supplied through the course. We use the same 80/20 split throughout, learn the data preparation and field selection from training rows, and use validation results to choose settings. Every validation student is included in the scores. The test file enters at the end to generate predictions, and its labels are held by the teaching team.
 
 ## Phase 1 · Fisher's linear discriminant
 
@@ -31,7 +53,7 @@ python -m venv .venv
 1. **Set up the shared rules.** The notebook defines how to make the team seed, turn the target into two groups, and score the predictions. Dropout is the positive class. Graduate and Enrolled are the negative class for this run.
 2. **Split the data once.** The notebook sorts the registered IDs and uses the assignment's SHA-256 rule to get seed **29578**. It puts **3,185 students** in training and **797 students** in validation. All five phases will use this split. The validation set has **237 eventual dropouts**.
 3. **Prepare the inputs for each clock.** Enrollment uses background, application, and registration fields. Each later clock adds data from the semester just completed. We exclude the financial flags because their recording dates are unclear and leave out the economic fields because they describe the cohort. Category codes become one yes-or-no column per category. Other inputs are put on a comparable scale. The notebook learns both changes from the training rows, then applies them to validation.
-4. **Build Fisher's model.** For each clock, the code computes the average student profile in each group and measures how much students vary within their own group. It uses both pieces to find a weighted score that helps separate the groups. Some prepared columns repeat information, so the calculation skips directions that would make it unstable. The cutoff for predicting dropout is halfway between the two groups' average scores in training.
+4. **Build Fisher's model.** For each clock, the code computes the average student profile in each group and measures how much students vary within their own group. It uses both pieces to find a weighted score that helps separate the groups. At clock 1, only 204 of 219 directions were usable. We treat values at or below `1e-10` times the largest scatter value as too small to divide by reliably. We put the dropout cutoff halfway between the groups' average training scores as a simple starting rule that does not use validation labels.
 5. **Compare the clocks.** The notebook applies each model to the same validation students. It also sorts them by risk and takes the top **160**, rounding 20% of 797 up. This shortlist is separate from the model's yes-or-no cutoff.
 6. **Gather the handoff.** The notebook keeps the fitted clock-1 inputs and scores so the SVM can use the same setup in Phase 2. It also keeps the exact clock-1 Fisher weights in feature order for the perceptron in Phase 5.
 7. **Write the artifact.** Rerunning the notebook writes `artifacts/phase_one.json` with the three clock input lists, the category values and scaling numbers learned from training, the training policy, the clock-1 weights and cutoff, and the validation scores.
@@ -69,7 +91,7 @@ After semester 1, the same 160 meeting slots contain **37 more eventual dropouts
 | Linear SVM | 79.92% | 0.681 | 0.857 | 80.62% | 54.43% |
 | RBF SVM | 81.43% | 0.693 | 0.858 | 79.38% | 53.59% |
 
-**Selected SVM.** The rbf model uses C=1, gamma=0.01, and balanced class weights. Its ROC-AUC was **0.858** compared with **0.859** for Fisher. Its recall in the 160-student shortlist was **53.6%** compared with **54.4%** for Fisher.
+**Selected SVM.** The RBF model with `C = 1`, `gamma = 0.01`, and balanced class weights had the highest ROC-AUC among the tested SVMs. Its ROC-AUC was **0.858** compared with **0.859** for Fisher. Its recall in the 160-student shortlist was **53.6%** compared with **54.4%** for Fisher.
 
 ## Phase 3 - Decision tree and random forest
 
@@ -79,7 +101,7 @@ After semester 1, the same 160 meeting slots contain **37 more eventual dropouts
 
 1. **Keep the same comparison.** Use the same clock-1 preparation, split, and scores from [phase_two.json](artifacts/phase_two.json).
 2. **Build the small tree.** Limit the tree to three decisions along each path. Write out the conditions in the original units and add a follow-up note to every rule. For example, the tree predicts dropout when a student passed 3 or fewer semester-1 courses and was 22 or fewer years old at enrollment and enrolled in 6 or more semester-1 courses. Review failed units or low grades and offer tutoring or a retake plan. Past marks stay fixed.
-3. **Compare three forests.** Check each forest using out-of-bag predictions. A student's prediction comes only from trees that did not train on that student. The selected forest uses **120 trees**, a depth of **no fixed limit**, at least **2 students per leaf**, the square root of the feature count at each split, and **balanced class weights within each tree's sample**. The table shows its separate validation score.
+3. **Compare three forests.** Check each forest using out-of-bag predictions. A student's prediction comes only from trees that did not train on that student. Each test uses **120 trees** to give students repeated out-of-bag votes. We compare a depth cap of **8** with an uncapped depth and try **3** or **2** students per leaf to avoid one-student leaves. Each split checks the square root of the number of prepared features so the trees can learn different patterns. The selected forest has no fixed depth limit, at least 2 students per leaf, and balanced class weights within each tree's sample. It had the best out-of-bag ranking among the three settings.
 4. **Check each input.** Shuffle one original input at a time on the out-of-bag rows. Keep a field if shuffling it lowers ROC-AUC by at least 0.0005. For smaller changes, call it redundant if it closely matches a field we already keep, using a cutoff of 0.95. Mark the rest uninformative for this run. The notebook shows a numerical verdict for every input.
 5. **Save the handoff.** [phase_three.json](artifacts/phase_three.json) contains every rule and field verdict, the forest results, and the selected inputs for AdaBoost.
 6. **Read the outcome.** Compare the forest and small tree with the SVM. Look at both the ranking score and the share of eventual dropouts caught in the 160-student validation shortlist.
@@ -105,7 +127,7 @@ The feature check marked **11 useful**, **0 redundant**, and **13 uninformative*
 
 1. **Reuse the same inputs.** Read the surviving fields and forest validation scores from [phase_three.json](artifacts/phase_three.json). Use the same prepared rows as Phase 3.
 2. **Build the weighted model.** Start every student with equal weight. Fit a tree of depth 1 in each round, as required. Trees with fewer weighted mistakes get a stronger vote. Increase the weight of each student the current tree misses, decrease the others, and normalize the weights so they add to 1.
-3. **Try 10, 25, 50, and 100 rounds.** Ten tests a small model. The middle values show how the score builds. One hundred checks whether doubling the 50-round run helps. Choose the best validation ROC-AUC, followed by top-20% recall and dropout F1 for ties. A complete tie goes to the shorter run. The results below show why **100 rounds** were selected.
+3. **Try 10, 25, 50, and 100 rounds.** Ten tests a small model. The middle values show how the score builds. One hundred checks whether doubling the 50-round run helps. Choose the best validation ROC-AUC, followed by top-20% recall and dropout F1 for ties. A complete tie goes to the shorter run. **100 rounds** gave the highest validation ROC-AUC among the tested checkpoints.
 4. **Profile the hardest 10%.** This group is large enough to summarize and small enough to focus on where the model put the most weight. Use the weights from the chosen round and compare with the full fitted training group.
 5. **Save the handoff.** [phase_four.json](artifacts/phase_four.json) stores the settings, per-round scores, forest comparison, and hard-case summary. [phase_four_weights.npz](artifacts/phase_four_weights.npz) stores starting weights and every round after that in fitted training order.
 6. **Read the outcome.** Compare ranking, shortlist recall, and F1 with the forest before choosing which model to carry forward.
@@ -133,7 +155,7 @@ The **319** students with the highest weights held **37.0%** of the total weight
 2. **Train the perceptron.** Try rates of 0.1 and 1 times the root mean square of the Fisher weights, to compare a smaller and a larger step on the same scale. Use at most 40 passes and stop early if every training label is correct. In this run, 6.28e-05 kept epoch 0 and had 693 updates in its last pass; 0.000628 kept epoch 0 and had 716 updates in its last pass. Epoch 0 is the exact Fisher starting point.
 3. **Train the neural network.** Compare a small layer of 16 units with two layers of 32 and 16 units. The larger model can learn more combinations. Use a learning rate of 0.001 and a weight penalty of 0.0001, the library defaults, so the search stays focused on model size and epoch. Run one epoch at a time for up to 60 passes and keep the best validation checkpoint. Results: 16 units kept epoch 59 at 54.01% shortlist recall; 32 + 16 units kept epoch 49 at 55.70% shortlist recall.
 4. **Read the training plots.** The perceptron chart shows the number of corrections each epoch. The network chart compares training and validation ranking and marks the kept epoch.
-5. **Pick the final model.** First compare how many eventual dropouts reach the top-20% shortlist. Break ties with ROC-AUC, then F1. This reflects the advisors' meeting limit. The selected model is **Neural network**.
+5. **Pick the final model.** First compare how many eventual dropouts reach the top-20% shortlist. Break ties with ROC-AUC, then F1. This reflects the advisors' meeting limit. The **neural network with 32 and 16 hidden units at epoch 49** won because it caught 132 of the 237 eventual dropouts, compared with 129 for Fisher and the forest. Its validation ROC-AUC was 0.862.
 6. **Check the cost of waiting.** Fit the same model family at the other clocks with the clock-1 choices held fixed. The data records eventual status and gives no departure date, so the extra dropouts in later shortlists tell us about ranking. We cannot tell how many would still be reachable.
 7. **Compare groups.** Use the same 160-student shortlist for every group. Group recall is the share of that group's eventual dropouts caught by the model. We keep one shared policy. The table includes denominators so small groups are visible.
 8. **Fill the submission.** Run the clock-1 model on 442 test rows, in the order from the supplied template. The filled file is [submission CSV](submission/sample_submission.csv). [phase_five.json](artifacts/phase_five.json) contains the metrics and per-epoch histories.
@@ -168,4 +190,8 @@ The **319** students with the highest weights held **37.0%** of the total weight
 | Evening | 31 | 23 | 74.19% |
 | Daytime | 206 | 109 | 52.91% |
 
-For every phase, write an **Expectation** before running it, put a short numbered explanation before each code cell, then write an **Outcome** using the results. Keep the README walkthrough and the phase's JSON handoff in sync with the notebook.
+## Final checks
+
+- Keep the **Expectation** written before each run and use its **Outcome** to explain what happened. The notebook's numbered notes above each code cell explain the steps, settings, and reasons in plain English.
+- Use the phase artifacts and actual team results to support the report. Be able to explain the chosen values, where the data came from, and how each phase used earlier results.
+- Upload the generated file from `submission/` alongside the notebook and PDF report.
