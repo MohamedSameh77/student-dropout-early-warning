@@ -1,0 +1,450 @@
+{
+  "phase": 3,
+  "clock": 1,
+  "seed": 29578,
+  "phase2_artifact": "artifacts/phase_two.json",
+  "svm_benchmark": {
+    "accuracy": 0.8143036386449184,
+    "f1": 0.6929460580912863,
+    "roc_auc": 0.8584312839059673,
+    "precision_at_20": 0.79375,
+    "recall_at_20": 0.5358649789029536
+  },
+  "small_tree": {
+    "max_depth": 3,
+    "validation_metrics": {
+      "accuracy": 0.8055207026348808,
+      "f1": 0.6403712296983759,
+      "roc_auc": 0.8107105183845691,
+      "precision_at_20": 0.7625,
+      "recall_at_20": 0.5147679324894515
+    },
+    "advisor_rules": [
+      {
+        "conditions": "passed 3 or fewer semester-1 courses and was 22 or fewer years old at enrollment and enrolled in 5 or fewer semester-1 courses",
+        "prediction": "non-dropout",
+        "train_students": 315,
+        "dropout_probability": 0.47619047619047616,
+        "advisor_followup": "Lower-risk rule. Continue routine check-ins and reassess if progress changes."
+      },
+      {
+        "conditions": "passed 3 or fewer semester-1 courses and was 22 or fewer years old at enrollment and enrolled in 6 or more semester-1 courses",
+        "prediction": "dropout",
+        "train_students": 176,
+        "dropout_probability": 0.8125,
+        "advisor_followup": "Review failed units or low grades and offer tutoring or a retake plan. Past marks stay fixed."
+      },
+      {
+        "conditions": "passed 3 or fewer semester-1 courses and was 23 or more years old at enrollment and passed 2 or fewer semester-1 courses",
+        "prediction": "dropout",
+        "train_students": 350,
+        "dropout_probability": 0.9228571428571428,
+        "advisor_followup": "Review failed units or low grades and offer tutoring or a retake plan. Past marks stay fixed."
+      },
+      {
+        "conditions": "passed 3 or fewer semester-1 courses and was 23 or more years old at enrollment and passed 3 or more semester-1 courses",
+        "prediction": "dropout",
+        "train_students": 73,
+        "dropout_probability": 0.684931506849315,
+        "advisor_followup": "Review failed units or low grades and offer tutoring or a retake plan. Past marks stay fixed."
+      },
+      {
+        "conditions": "passed 4 or more semester-1 courses and passed 4 or fewer semester-1 courses and enrolled in 5 or fewer semester-1 courses",
+        "prediction": "non-dropout",
+        "train_students": 137,
+        "dropout_probability": 0.20437956204379562,
+        "advisor_followup": "Lower-risk rule. Continue routine check-ins and reassess if progress changes."
+      },
+      {
+        "conditions": "passed 4 or more semester-1 courses and passed 4 or fewer semester-1 courses and enrolled in 6 or more semester-1 courses",
+        "prediction": "dropout",
+        "train_students": 173,
+        "dropout_probability": 0.5086705202312138,
+        "advisor_followup": "Review failed units or low grades and offer tutoring or a retake plan. Past marks stay fixed."
+      },
+      {
+        "conditions": "passed 4 or more semester-1 courses and passed 5 or more semester-1 courses and was 22 or fewer years old at enrollment",
+        "prediction": "non-dropout",
+        "train_students": 1477,
+        "dropout_probability": 0.0947867298578199,
+        "advisor_followup": "Lower-risk rule. Continue routine check-ins and reassess if progress changes."
+      },
+      {
+        "conditions": "passed 4 or more semester-1 courses and passed 5 or more semester-1 courses and was 23 or more years old at enrollment",
+        "prediction": "non-dropout",
+        "train_students": 484,
+        "dropout_probability": 0.24793388429752067,
+        "advisor_followup": "Lower-risk rule. Continue routine check-ins and reassess if progress changes."
+      }
+    ]
+  },
+  "random_forest": {
+    "settings": {
+      "n_estimators": 120,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "oob_metrics": {
+      "accuracy": 0.8185243328100471,
+      "f1": 0.7083753784056509,
+      "roc_auc": 0.8620245534494757,
+      "precision_at_20": 0.8571428571428571,
+      "recall_at_20": 0.5239923224568138
+    },
+    "rows_with_oob_predictions": 3185,
+    "validation_metrics": {
+      "accuracy": 0.8080301129234629,
+      "f1": 0.6592427616926503,
+      "roc_auc": 0.8514391199517782,
+      "precision_at_20": 0.80625,
+      "recall_at_20": 0.5443037974683544
+    },
+    "settings_tested": [
+      {
+        "settings": {
+          "n_estimators": 120,
+          "max_depth": 8,
+          "min_samples_leaf": 3,
+          "max_features": "sqrt",
+          "class_weight": null
+        },
+        "oob_metrics": {
+          "accuracy": 0.8144427001569858,
+          "f1": 0.6505026611472502,
+          "roc_auc": 0.8558140909607946,
+          "precision_at_20": 0.8461538461538461,
+          "recall_at_20": 0.517274472168906
+        },
+        "rows_with_oob_predictions": 3185
+      },
+      {
+        "settings": {
+          "n_estimators": 120,
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "class_weight": null
+        },
+        "oob_metrics": {
+          "accuracy": 0.8226059654631083,
+          "f1": 0.6827624929814711,
+          "roc_auc": 0.8609533516703494,
+          "precision_at_20": 0.8602825745682888,
+          "recall_at_20": 0.525911708253359
+        },
+        "rows_with_oob_predictions": 3185
+      },
+      {
+        "settings": {
+          "n_estimators": 120,
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "class_weight": "balanced_subsample"
+        },
+        "oob_metrics": {
+          "accuracy": 0.8185243328100471,
+          "f1": 0.7083753784056509,
+          "roc_auc": 0.8620245534494757,
+          "precision_at_20": 0.8571428571428571,
+          "recall_at_20": 0.5239923224568138
+        },
+        "rows_with_oob_predictions": 3185
+      }
+    ]
+  },
+  "feature_selection": {
+    "source": "Training out-of-bag permutation",
+    "repeats": 2,
+    "minimum_auc_drop": 0.0005,
+    "redundant_association": 0.95,
+    "verdicts": [
+      {
+        "column": "marital_status",
+        "oob_auc_drop": -0.000880651462647,
+        "oob_auc_drop_std": 0.000182489433526,
+        "forest_importance": 0.009846429941961,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "application_mode",
+        "oob_auc_drop": -0.001718087636128,
+        "oob_auc_drop_std": 0.000384459334189,
+        "forest_importance": 0.060356198839566,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "application_order",
+        "oob_auc_drop": -9.4043634455e-05,
+        "oob_auc_drop_std": 0.000416926779418,
+        "forest_importance": 0.013551120700338,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "course",
+        "oob_auc_drop": 0.009450265695659,
+        "oob_auc_drop_std": 0.000240259094691,
+        "forest_importance": 0.07415109277294,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "daytime_attendance",
+        "oob_auc_drop": 0.000877068848001,
+        "oob_auc_drop_std": 0.000491937773566,
+        "forest_importance": 0.004526098011538,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "previous_qualification",
+        "oob_auc_drop": -0.000186967701833,
+        "oob_auc_drop_std": 0.000524181305379,
+        "forest_importance": 0.020093468455121,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "previous_qualification_grade",
+        "oob_auc_drop": -0.00019099814331,
+        "oob_auc_drop_std": 0.00035490276336,
+        "forest_importance": 0.042714883639223,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "nationality",
+        "oob_auc_drop": 0.000133676308975,
+        "oob_auc_drop_std": 0.000120689330884,
+        "forest_importance": 0.002290855872799,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "mother_qualification",
+        "oob_auc_drop": 0.001045675649774,
+        "oob_auc_drop_std": 0.00034572231333,
+        "forest_importance": 0.039918127736819,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "father_qualification",
+        "oob_auc_drop": -0.000675098947338,
+        "oob_auc_drop_std": 0.000274741760658,
+        "forest_importance": 0.038223039252962,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "mother_occupation",
+        "oob_auc_drop": -0.0010067147155,
+        "oob_auc_drop_std": 0.00065472282654,
+        "forest_importance": 0.042988669081985,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "father_occupation",
+        "oob_auc_drop": -0.002211144976771,
+        "oob_auc_drop_std": 0.000414911558679,
+        "forest_importance": 0.048334297774723,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "admission_grade",
+        "oob_auc_drop": -0.000192117710387,
+        "oob_auc_drop_std": 0.000361844079237,
+        "forest_importance": 0.044737652133437,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "displaced",
+        "oob_auc_drop": 0.001120462730508,
+        "oob_auc_drop_std": 0.000420957220894,
+        "forest_importance": 0.009058569855455,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "special_needs",
+        "oob_auc_drop": -9.404363445e-06,
+        "oob_auc_drop_std": 3.0004397659e-05,
+        "forest_importance": 0.000348236933184,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "gender",
+        "oob_auc_drop": 0.002270034205013,
+        "oob_auc_drop_std": 0.00013972197119,
+        "forest_importance": 0.0246955789705,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "age_at_enrollment",
+        "oob_auc_drop": 0.003492601452929,
+        "oob_auc_drop_std": 0.001799368205907,
+        "forest_importance": 0.06399043364615,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "international",
+        "oob_auc_drop": 4.2319635505e-05,
+        "oob_auc_drop_std": 0.00014845459439,
+        "forest_importance": 0.001343604028338,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_credited",
+        "oob_auc_drop": 0.000639048887464,
+        "oob_auc_drop_std": 4.1647895259e-05,
+        "forest_importance": 0.014224733564543,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_enrolled",
+        "oob_auc_drop": 0.005954081628083,
+        "oob_auc_drop_std": 0.000252350419121,
+        "forest_importance": 0.03582632287872,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_evaluations",
+        "oob_auc_drop": 0.003215172731287,
+        "oob_auc_drop_std": 0.000345946226745,
+        "forest_importance": 0.062541923691125,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_approved",
+        "oob_auc_drop": 0.039614089706879,
+        "oob_auc_drop_std": 0.000392520217142,
+        "forest_importance": 0.193478210820566,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_grade",
+        "oob_auc_drop": 0.010441082558667,
+        "oob_auc_drop_std": 0.000613522758112,
+        "forest_importance": 0.145841397085787,
+        "verdict": "useful",
+        "related_column": null,
+        "absolute_association": null
+      },
+      {
+        "column": "sem1_without_evaluations",
+        "oob_auc_drop": 0.00031818096324,
+        "oob_auc_drop_std": 3.7393540367e-05,
+        "forest_importance": 0.006919054312217,
+        "verdict": "uninformative",
+        "related_column": null,
+        "absolute_association": null
+      }
+    ],
+    "surviving_columns": [
+      "course",
+      "daytime_attendance",
+      "mother_qualification",
+      "displaced",
+      "gender",
+      "age_at_enrollment",
+      "sem1_credited",
+      "sem1_enrolled",
+      "sem1_evaluations",
+      "sem1_approved",
+      "sem1_grade"
+    ],
+    "surviving_encoded_indices": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      205,
+      208,
+      210,
+      211,
+      213,
+      214,
+      215,
+      216,
+      217
+    ]
+  }
+}
