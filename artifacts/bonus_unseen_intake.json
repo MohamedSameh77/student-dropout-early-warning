@@ -1,0 +1,381 @@
+{
+  "source": "datasets/train.csv",
+  "method": "Leave one economic-profile group out",
+  "group_fields": [
+    "unemployment_rate",
+    "inflation_rate",
+    "gdp"
+  ],
+  "fixed_final_model_settings": {
+    "hidden_layers": [
+      32,
+      16
+    ],
+    "epoch": 49,
+    "learning_rate": 0.001,
+    "weight_penalty": 0.0001
+  },
+  "field_selection": "Repeat Phase 3 selection on the fitting rows of each group run",
+  "grouping_limit": "Economic profiles are intake proxies. Enrollment dates are unavailable.",
+  "settings_limit": "Settings were chosen on the team-seeded split from this same labeled file.",
+  "groups": [
+    {
+      "group": 1,
+      "economic_values": {
+        "unemployment_rate": 7.6,
+        "inflation_rate": 2.6,
+        "gdp": 0.32
+      },
+      "training_students": 3465,
+      "held_out_students": 517,
+      "held_out_dropouts": 183,
+      "meeting_slots": 104,
+      "dropouts_flagged": 89,
+      "kept_fields": [
+        "course",
+        "displaced",
+        "gender",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8007736943907157,
+      "f1": 0.713091922005571,
+      "roc_auc": 0.8775481823238769,
+      "precision_at_20": 0.8557692307692307,
+      "recall_at_20": 0.48633879781420764
+    },
+    {
+      "group": 2,
+      "economic_values": {
+        "unemployment_rate": 8.9,
+        "inflation_rate": 1.4,
+        "gdp": 3.51
+      },
+      "training_students": 3656,
+      "held_out_students": 326,
+      "held_out_dropouts": 86,
+      "meeting_slots": 66,
+      "dropouts_flagged": 50,
+      "kept_fields": [
+        "application_mode",
+        "application_order",
+        "course",
+        "daytime_attendance",
+        "previous_qualification_grade",
+        "mother_occupation",
+        "displaced",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade"
+      ],
+      "accuracy": 0.8374233128834356,
+      "f1": 0.6535947712418301,
+      "roc_auc": 0.8821705426356589,
+      "precision_at_20": 0.7575757575757576,
+      "recall_at_20": 0.5813953488372093
+    },
+    {
+      "group": 3,
+      "economic_values": {
+        "unemployment_rate": 9.4,
+        "inflation_rate": -0.8,
+        "gdp": -3.12
+      },
+      "training_students": 3504,
+      "held_out_students": 478,
+      "held_out_dropouts": 157,
+      "meeting_slots": 96,
+      "dropouts_flagged": 77,
+      "kept_fields": [
+        "application_order",
+        "course",
+        "previous_qualification",
+        "mother_occupation",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade"
+      ],
+      "accuracy": 0.7887029288702929,
+      "f1": 0.6813880126182965,
+      "roc_auc": 0.8528285413814315,
+      "precision_at_20": 0.8020833333333334,
+      "recall_at_20": 0.49044585987261147
+    },
+    {
+      "group": 4,
+      "economic_values": {
+        "unemployment_rate": 10.8,
+        "inflation_rate": 1.4,
+        "gdp": 1.74
+      },
+      "training_students": 3506,
+      "held_out_students": 476,
+      "held_out_dropouts": 166,
+      "meeting_slots": 96,
+      "dropouts_flagged": 82,
+      "kept_fields": [
+        "application_mode",
+        "course",
+        "daytime_attendance",
+        "previous_qualification",
+        "mother_occupation",
+        "father_occupation",
+        "displaced",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.7962184873949579,
+      "f1": 0.6840390879478827,
+      "roc_auc": 0.8597940147687524,
+      "precision_at_20": 0.8541666666666666,
+      "recall_at_20": 0.4939759036144578
+    },
+    {
+      "group": 5,
+      "economic_values": {
+        "unemployment_rate": 11.1,
+        "inflation_rate": 0.6,
+        "gdp": 2.02
+      },
+      "training_students": 3604,
+      "held_out_students": 378,
+      "held_out_dropouts": 107,
+      "meeting_slots": 76,
+      "dropouts_flagged": 64,
+      "kept_fields": [
+        "application_mode",
+        "course",
+        "daytime_attendance",
+        "mother_occupation",
+        "father_occupation",
+        "gender",
+        "age_at_enrollment",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8571428571428571,
+      "f1": 0.6966292134831461,
+      "roc_auc": 0.8422595440907681,
+      "precision_at_20": 0.8421052631578947,
+      "recall_at_20": 0.5981308411214953
+    },
+    {
+      "group": 6,
+      "economic_values": {
+        "unemployment_rate": 12.4,
+        "inflation_rate": 0.5,
+        "gdp": 1.79
+      },
+      "training_students": 3578,
+      "held_out_students": 404,
+      "held_out_dropouts": 97,
+      "meeting_slots": 81,
+      "dropouts_flagged": 59,
+      "kept_fields": [
+        "application_mode",
+        "course",
+        "daytime_attendance",
+        "previous_qualification_grade",
+        "mother_occupation",
+        "father_occupation",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8514851485148515,
+      "f1": 0.6774193548387096,
+      "roc_auc": 0.8783035024681823,
+      "precision_at_20": 0.7283950617283951,
+      "recall_at_20": 0.6082474226804123
+    },
+    {
+      "group": 7,
+      "economic_values": {
+        "unemployment_rate": 12.7,
+        "inflation_rate": 3.7,
+        "gdp": -1.7
+      },
+      "training_students": 3615,
+      "held_out_students": 367,
+      "held_out_dropouts": 124,
+      "meeting_slots": 74,
+      "dropouts_flagged": 65,
+      "kept_fields": [
+        "application_mode",
+        "course",
+        "daytime_attendance",
+        "father_occupation",
+        "displaced",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8419618528610354,
+      "f1": 0.7314814814814815,
+      "roc_auc": 0.8971359352183725,
+      "precision_at_20": 0.8783783783783784,
+      "recall_at_20": 0.5241935483870968
+    },
+    {
+      "group": 8,
+      "economic_values": {
+        "unemployment_rate": 13.9,
+        "inflation_rate": -0.3,
+        "gdp": 0.79
+      },
+      "training_students": 3634,
+      "held_out_students": 348,
+      "held_out_dropouts": 109,
+      "meeting_slots": 70,
+      "dropouts_flagged": 55,
+      "kept_fields": [
+        "course",
+        "mother_occupation",
+        "father_occupation",
+        "displaced",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8045977011494253,
+      "f1": 0.6222222222222222,
+      "roc_auc": 0.8317530996890714,
+      "precision_at_20": 0.7857142857142857,
+      "recall_at_20": 0.5045871559633027
+    },
+    {
+      "group": 9,
+      "economic_values": {
+        "unemployment_rate": 15.5,
+        "inflation_rate": 2.8,
+        "gdp": -4.06
+      },
+      "training_students": 3620,
+      "held_out_students": 362,
+      "held_out_dropouts": 123,
+      "meeting_slots": 73,
+      "dropouts_flagged": 67,
+      "kept_fields": [
+        "application_mode",
+        "application_order",
+        "course",
+        "daytime_attendance",
+        "mother_occupation",
+        "gender",
+        "age_at_enrollment",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade"
+      ],
+      "accuracy": 0.8425414364640884,
+      "f1": 0.7532467532467533,
+      "roc_auc": 0.8964690274517808,
+      "precision_at_20": 0.9178082191780822,
+      "recall_at_20": 0.5447154471544715
+    },
+    {
+      "group": 10,
+      "economic_values": {
+        "unemployment_rate": 16.2,
+        "inflation_rate": 0.3,
+        "gdp": -0.92
+      },
+      "training_students": 3656,
+      "held_out_students": 326,
+      "held_out_dropouts": 127,
+      "meeting_slots": 66,
+      "dropouts_flagged": 61,
+      "kept_fields": [
+        "application_mode",
+        "course",
+        "daytime_attendance",
+        "mother_occupation",
+        "gender",
+        "age_at_enrollment",
+        "sem1_credited",
+        "sem1_enrolled",
+        "sem1_evaluations",
+        "sem1_approved",
+        "sem1_grade",
+        "sem1_without_evaluations"
+      ],
+      "accuracy": 0.8220858895705522,
+      "f1": 0.7339449541284404,
+      "roc_auc": 0.8748268903572983,
+      "precision_at_20": 0.9242424242424242,
+      "recall_at_20": 0.48031496062992124
+    }
+  ],
+  "comparison": {
+    "Team-seeded validation": {
+      "accuracy": 0.82810539523212,
+      "f1": 0.67612293144208,
+      "roc_auc": 0.862081826401447,
+      "precision_at_20": 0.825,
+      "recall_at_20": 0.556962025316456
+    },
+    "Mean held-out group": {
+      "accuracy": 0.824293330924221,
+      "f1": 0.694705777321433,
+      "roc_auc": 0.869308928038519,
+      "precision_at_20": 0.834623862074445,
+      "recall_at_20": 0.531234528607519
+    },
+    "Lowest held-out group": {
+      "accuracy": 0.788702928870293,
+      "f1": 0.622222222222222,
+      "roc_auc": 0.831753099689071,
+      "precision_at_20": 0.728395061728395,
+      "recall_at_20": 0.480314960629921
+    },
+    "Highest held-out group": {
+      "accuracy": 0.857142857142857,
+      "f1": 0.753246753246753,
+      "roc_auc": 0.897135935218372,
+      "precision_at_20": 0.924242424242424,
+      "recall_at_20": 0.608247422680412
+    }
+  },
+  "shortlist_totals": {
+    "dropouts_caught": 669,
+    "meeting_slots": 802,
+    "eventual_dropouts": 1279
+  }
+}

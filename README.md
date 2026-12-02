@@ -190,6 +190,26 @@ The **319** students with the highest weights held **37.0%** of the total weight
 | Evening | 31 | 23 | 74.19% |
 | Daytime | 206 | 109 | 52.91% |
 
+## Optional bonus - Estimate performance on a new intake
+
+We used only the 3,982 labeled students from `train.csv`. The file has no enrollment year, so we grouped students who share the same unemployment, inflation, and GDP values. That gives **10 economic-profile groups**. They are a rough stand-in for intakes and have no verified dates or order. The three values serve only as group labels.
+
+1. **Hold out a whole group.** Fit on the other nine groups and score every student in the group held out. Repeat until every student has been evaluated once.
+2. **Rebuild preparation and field selection.** Learn the category and scaling settings and repeat Phase 3's field check within each run's training groups.
+3. **Keep the chosen model settings.** Use the final network's 32 and 16 hidden units, 0.001 learning rate, 0.0001 weight penalty, and 49 epochs. Hold the forest settings and field-check rules fixed too. This tests how the existing setup travels across groups.
+4. **Compare and save.** Average the ten group scores equally and compare with the official seeded validation results. [bonus_unseen_intake.json](artifacts/bonus_unseen_intake.json) includes the scores, retained fields, and counts for each group.
+
+| Evaluation | Accuracy | Dropout F1 | ROC-AUC | Precision in top 20% | Recall in top 20% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Team-seeded validation | 82.81% | 0.676 | 0.862 | 82.50% | 55.70% |
+| Mean held-out group | 82.43% | 0.695 | 0.869 | 83.46% | 53.12% |
+| Lowest held-out group | 78.87% | 0.622 | 0.832 | 72.84% | 48.03% |
+| Highest held-out group | 85.71% | 0.753 | 0.897 | 92.42% | 60.82% |
+
+Mean group ROC-AUC was **0.869**, compared with **0.862** on seeded validation. It ranged from **0.832** to **0.897** across groups. Average shortlist recall was **53.1%**, compared with **55.7%**. In total, the group shortlists caught **669 of 1279** eventual dropouts across **802** meeting slots.
+
+The settings were selected on the seeded split of the same labeled file. Treat this as a check of how the existing setup performs across the observed groups. A real future intake could have different results. The official split and clock-1 submission stay the same.
+
 ## Final checks
 
 - Keep the **Expectation** written before each run and use its **Outcome** to explain what happened. The notebook's numbered notes above each code cell explain the steps, settings, and reasons in plain English.
